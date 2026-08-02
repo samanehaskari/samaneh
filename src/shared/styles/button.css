@@ -1,0 +1,45 @@
+.btn-solid {
+  border-color: #27272a;
+  transition:
+    border-color 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-solid[data-hover="true"] {
+  border-color: rgb(0 0 0 / 0.3);
+}
+
+/* After circle covers the pill, lock a white underlay so dark edges don't read as a heavy border */
+.btn-solid[data-filled="true"] {
+  background-color: #fff;
+  border-color: rgb(0 0 0 / 0.3);
+}
+
+.btn-circle-fill {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  will-change: transform;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-circle-fill.is-active {
+  transform: translate(-50%, -50%) scale(1);
+  transition-duration: 0.85s;
+}
+
+.btn-circle-fill.is-leaving {
+  transition-duration: 0.65s;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: color 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}

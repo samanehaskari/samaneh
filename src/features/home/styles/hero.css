@@ -1,0 +1,45 @@
+.hero-title-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.18em;
+}
+
+.hero-title-line {
+  display: block;
+}
+
+.hero-cutout {
+  position: relative;
+  padding: 0.85rem 1rem 0.85rem 0.85rem;
+  background: #fff;
+  border-top-right-radius: var(--cutout-r);
+}
+
+.hero-cutout::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  width: var(--cutout-r);
+  height: var(--cutout-r);
+  background: radial-gradient(
+    circle at top right,
+    transparent 70%,
+    #fff 71%
+  );
+}
+
+.hero-cutout::after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  bottom: 0;
+  width: var(--cutout-r);
+  height: var(--cutout-r);
+  background: radial-gradient(
+    circle at bottom left,
+    transparent 70%,
+    #fff 71%
+  );
+  rotate: -180deg;
+}

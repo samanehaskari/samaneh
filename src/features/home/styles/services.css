@@ -1,0 +1,54 @@
+.services-section {
+  overflow: hidden;
+}
+
+.services-track {
+  display: flex;
+  width: max-content;
+  align-items: flex-start;
+  gap: 1.75rem;
+  padding-left: max(1rem, calc((100vw - var(--container-content)) / 2 + 1rem));
+  padding-right: max(4rem, 42vw);
+}
+
+@media (min-width: 768px) {
+  .services-track {
+    gap: 2.25rem;
+    padding-left: max(2rem, calc((100vw - var(--container-content)) / 2 + 1.5rem));
+    padding-right: max(6rem, 48vw);
+  }
+}
+
+.service-card {
+  position: relative;
+  width: 17.5rem;
+  height: 22rem;
+  border-radius: 2rem;
+  background: #1a1a1a;
+}
+
+@media (min-width: 768px) {
+  .service-card {
+    width: 20.5rem;
+    height: 26rem;
+    border-radius: 2.25rem;
+  }
+}
+
+.service-card-scrim--light {
+  background: linear-gradient(
+    to top,
+    rgb(0 0 0 / 0.72) 0%,
+    rgb(0 0 0 / 0.2) 45%,
+    rgb(0 0 0 / 0.05) 100%
+  );
+}
+
+.service-card-scrim--dark {
+  background: linear-gradient(
+    to top,
+    rgb(0 0 0 / 0.82) 0%,
+    rgb(0 0 0 / 0.35) 50%,
+    rgb(0 0 0 / 0.15) 100%
+  );
+}
