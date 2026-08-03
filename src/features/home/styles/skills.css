@@ -1,0 +1,215 @@
+.skills-section {
+  --skills-card-w: 119px;
+  --skills-card-h: 137px;
+  --skills-gap: 1.25rem;
+  --skills-card-border: rgba(255, 255, 255, 0.16);
+  --skills-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skills-panel {
+  overflow: hidden;
+  background-color: var(--surface-dark);
+  border-radius: 2rem;
+}
+
+@media (min-width: 768px) {
+  .skills-panel {
+    border-radius: 2.75rem;
+  }
+}
+
+.skills-portrait-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.skills-portrait {
+  position: relative;
+  width: 100%;
+  line-height: 0;
+  will-change: transform;
+}
+
+.skills-sparkle {
+  will-change: transform;
+}
+
+.skills-sparkle-a {
+  opacity: 0.95;
+}
+
+.skills-sparkle-b {
+  opacity: 0.7;
+}
+
+@media (min-width: 1024px) {
+  .skills-portrait-wrap {
+    max-height: 40rem;
+  }
+
+  .skills-portrait img {
+    max-height: 40rem;
+    width: auto;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+}
+
+.skills-viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.skills-track {
+  display: flex;
+  width: 100%;
+  transition: transform 0.7s var(--skills-ease);
+  will-change: transform;
+}
+
+.skills-slide {
+  width: 100%;
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.skills-category-title {
+  overflow: hidden;
+}
+
+.skills-category-title span {
+  display: inline-block;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, var(--skills-card-w));
+  gap: var(--skills-gap);
+  justify-content: start;
+}
+
+@media (min-width: 640px) {
+  .skills-grid {
+    grid-template-columns: repeat(3, var(--skills-card-w));
+  }
+}
+
+@media (min-width: 1024px) {
+  .skills-grid {
+    grid-template-columns: repeat(6, var(--skills-card-w));
+  }
+}
+
+.skill-card {
+  display: flex;
+  width: var(--skills-card-w);
+  height: var(--skills-card-h);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 0.85rem 0.5rem;
+  border-radius: 1.15rem;
+  border: 1px solid var(--skills-card-border);
+  background: transparent;
+  text-align: center;
+  will-change: transform, opacity;
+}
+
+.skill-card-icon-wrap {
+  display: grid;
+  height: 2.5rem;
+  width: 2.5rem;
+  place-items: center;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.skill-card-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.skill-card-label {
+  max-width: 100%;
+  font-family: var(--font-plus-jakarta), sans-serif;
+  font-size: 0.75rem;
+  font-weight: 300;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.skills-controls {
+  width: calc(2 * var(--skills-card-w) + 1 * var(--skills-gap));
+  max-width: 100%;
+}
+
+@media (min-width: 640px) {
+  .skills-controls {
+    width: calc(3 * var(--skills-card-w) + 2 * var(--skills-gap));
+  }
+}
+
+@media (min-width: 1024px) {
+  .skills-controls {
+    width: calc(6 * var(--skills-card-w) + 5 * var(--skills-gap));
+  }
+}
+
+.skills-counter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 4.5rem;
+  overflow: hidden;
+  padding: 0.45rem 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-family: var(--font-plus-jakarta), sans-serif;
+  font-size: 0.875rem;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.skills-counter-digit {
+  display: inline-block;
+}
+
+.skills-nav-btn {
+  display: inline-flex;
+  height: 2.75rem;
+  width: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: transparent;
+  color: #fff;
+  transition:
+    background-color 0.3s var(--skills-ease),
+    border-color 0.3s var(--skills-ease),
+    transform 0.3s var(--skills-ease);
+}
+
+.skills-nav-btn:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.skills-nav-btn:active {
+  transform: scale(0.96);
+}
+
+.skills-nav-btn:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.45);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-track,
+  .skills-nav-btn {
+    transition: none;
+  }
+}

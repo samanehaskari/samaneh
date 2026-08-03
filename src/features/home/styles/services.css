@@ -1,54 +1,115 @@
-.services-section {
-  overflow: hidden;
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
 }
 
-.services-track {
-  display: flex;
-  width: max-content;
-  align-items: flex-start;
-  gap: 1.75rem;
-  padding-left: max(1rem, calc((100vw - var(--container-content)) / 2 + 1rem));
-  padding-right: max(4rem, 42vw);
+@media (min-width: 640px) {
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
 }
 
-@media (min-width: 768px) {
-  .services-track {
-    gap: 2.25rem;
-    padding-left: max(2rem, calc((100vw - var(--container-content)) / 2 + 1.5rem));
-    padding-right: max(6rem, 48vw);
+@media (min-width: 1024px) {
+  .services-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.75rem;
   }
 }
 
 .service-card {
+  --service-fg: #171717;
+  --service-fg-soft: rgba(23, 23, 23, 0.72);
   position: relative;
-  width: 17.5rem;
-  height: 22rem;
-  border-radius: 2rem;
-  background: #1a1a1a;
+  width: 100%;
+  padding-block: 1.25rem;
+  border-radius: 20px;
+  background-color: #f4f0f5;
+  color: var(--service-fg);
+  cursor: pointer;
+  isolation: isolate;
 }
 
-@media (min-width: 768px) {
-  .service-card {
-    width: 20.5rem;
-    height: 26rem;
-    border-radius: 2.25rem;
+.service-card.is-active {
+  --service-fg: #f4f0f5;
+  --service-fg-soft: rgba(244, 240, 245, 0.78);
+}
+
+.service-card-ink {
+  position: absolute;
+  z-index: 0;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #3a3a3a 0%,
+    #232323 55%,
+    #171717 100%
+  );
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  will-change: transform;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-card-ink.is-active {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.service-card-ink.is-leaving {
+  transition-duration: 0.7s;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.service-card-number,
+.service-card-title,
+.service-card-subtitle {
+  color: var(--service-fg);
+  transition: color 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-card-number {
+  transition-delay: 0.02s;
+}
+
+.service-card-title {
+  transition-delay: 0.08s;
+}
+
+.service-card-subtitle {
+  color: var(--service-fg-soft);
+  transition-delay: 0.14s;
+}
+
+.service-card.is-leaving .service-card-number {
+  transition-delay: 0.12s;
+}
+
+.service-card.is-leaving .service-card-title {
+  transition-delay: 0.06s;
+}
+
+.service-card.is-leaving .service-card-subtitle {
+  transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card-ink {
+    display: none;
   }
-}
 
-.service-card-scrim--light {
-  background: linear-gradient(
-    to top,
-    rgb(0 0 0 / 0.72) 0%,
-    rgb(0 0 0 / 0.2) 45%,
-    rgb(0 0 0 / 0.05) 100%
-  );
-}
+  .service-card {
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
 
-.service-card-scrim--dark {
-  background: linear-gradient(
-    to top,
-    rgb(0 0 0 / 0.82) 0%,
-    rgb(0 0 0 / 0.35) 50%,
-    rgb(0 0 0 / 0.15) 100%
-  );
+  .service-card.is-active {
+    background-color: #232323;
+  }
+
+  .service-card-number,
+  .service-card-title,
+  .service-card-subtitle {
+    transition: color 0.25s ease;
+    transition-delay: 0s;
+  }
 }

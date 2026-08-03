@@ -1,14 +1,8 @@
-export type ServiceVariant = "light" | "dark";
-
 export type ServiceCardData = {
   id: string;
   number: string;
-  lines: readonly [string, string];
-  variant: ServiceVariant;
-  image: {
-    src: string;
-    alt: string;
-  };
+  title: string;
+  subtitle: string;
 };
 
 export const servicesCopy = {
@@ -18,82 +12,50 @@ export const servicesCopy = {
 export const serviceCards: ServiceCardData[] = [
   {
     id: "website-design",
-    number: "1",
-    lines: ["Website Design", "Application Design"],
-    variant: "light",
-    image: {
-      src: "/images/services/website-design.jpg",
-      alt: "Website and application design workspace",
-    },
+    number: "01",
+    title: "Website Design",
+    subtitle: "Interfaces that feel effortless",
   },
   {
     id: "web-development",
-    number: "2",
-    lines: ["Web Development", "Performance Marketing"],
-    variant: "dark",
-    image: {
-      src: "/images/services/web-development.jpg",
-      alt: "Web development code on screen",
-    },
+    number: "02",
+    title: "Web Development",
+    subtitle: "Built fast, built to last",
   },
   {
     id: "product-design",
-    number: "3",
-    lines: ["Product Design", "Visual Design"],
-    variant: "light",
-    image: {
-      src: "/images/services/product-design.jpg",
-      alt: "Product and visual design process",
-    },
+    number: "03",
+    title: "Product Design",
+    subtitle: "From idea to polished product",
   },
   {
     id: "brand-identity",
-    number: "4",
-    lines: ["Brand Identity", "Logo Design"],
-    variant: "dark",
-    image: {
-      src: "/images/services/brand-identity.jpg",
-      alt: "Brand identity and logo design",
-    },
+    number: "04",
+    title: "Brand Identity",
+    subtitle: "A look people remember",
   },
   {
     id: "ui-systems",
-    number: "5",
-    lines: ["UI Systems", "Design Tokens"],
-    variant: "light",
-    image: {
-      src: "/images/services/ui-systems.jpg",
-      alt: "UI systems and design components",
-    },
+    number: "05",
+    title: "UI Systems",
+    subtitle: "Consistent, scalable components",
   },
   {
     id: "motion-design",
-    number: "6",
-    lines: ["Motion Design", "Micro Interactions"],
-    variant: "dark",
-    image: {
-      src: "/images/services/motion-design.jpg",
-      alt: "Abstract motion and visual design",
-    },
+    number: "06",
+    title: "Motion Design",
+    subtitle: "Subtle moves, stronger impact",
   },
   {
     id: "landing-pages",
-    number: "7",
-    lines: ["Landing Pages", "Conversion Design"],
-    variant: "light",
-    image: {
-      src: "/images/services/landing-pages.jpg",
-      alt: "Landing page and conversion design",
-    },
+    number: "07",
+    title: "Landing Pages",
+    subtitle: "Designed to convert visitors",
   },
   {
     id: "design-audit",
-    number: "8",
-    lines: ["Design Audit", "UX Research"],
-    variant: "dark",
-    image: {
-      src: "/images/services/design-audit.jpg",
-      alt: "UX research and design audit session",
-    },
+    number: "08",
+    title: "Design Audit",
+    subtitle: "Clarity through honest review",
   },
 ];

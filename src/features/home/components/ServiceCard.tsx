@@ -1,6 +1,15 @@
-import Image from "next/image";
+"use client";
+
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 
 import { cn } from "@/shared/lib/cn";
+import { prefersReducedMotion } from "@/shared/lib/motion";
 
 import type { ServiceCardData } from "../data/services";
 
@@ -10,51 +19,114 @@ type ServiceCardProps = {
 };
 
 export function ServiceCard({ card, className }: ServiceCardProps) {
-  const isDark = card.variant === "dark";
+  const [origin, setOrigin] = useState({ x: 0, y: 0 });
+  const [size, setSize] = useState(0);
+  const [active, setActive] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  const leaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const enterRaf = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (leaveTimer.current) clearTimeout(leaveTimer.current);
+      if (enterRaf.current) cancelAnimationFrame(enterRaf.current);
+    };
+  }, []);
+
+  const onPointerEnter = useCallback(
+    (event: ReactPointerEvent<HTMLElement>) => {
+      if (prefersReducedMotion()) {
+        setActive(true);
+        return;
+      }
+
+      if (leaveTimer.current) {
+        clearTimeout(leaveTimer.current);
+        leaveTimer.current = null;
+      }
+      if (enterRaf.current) cancelAnimationFrame(enterRaf.current);
+
+      const rect = event.currentTarget.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      const diameter =
+        Math.hypot(
+          Math.max(x, rect.width - x),
+          Math.max(y, rect.height - y),
+        ) *
+          2 +
+        32;
+
+      setLeaving(false);
+      setActive(false);
+      setOrigin({ x, y });
+      setSize(Math.ceil(diameter));
+
+      enterRaf.current = requestAnimationFrame(() => {
+        enterRaf.current = requestAnimationFrame(() => {
+          setActive(true);
+          enterRaf.current = null;
+        });
+      });
+    },
+    [],
+  );
+
+  const onPointerLeave = useCallback(() => {
+    if (prefersReducedMotion()) {
+      setActive(false);
+      return;
+    }
+
+    if (enterRaf.current) {
+      cancelAnimationFrame(enterRaf.current);
+      enterRaf.current = null;
+    }
+
+    setLeaving(true);
+    setActive(false);
+    leaveTimer.current = setTimeout(() => {
+      setLeaving(false);
+      leaveTimer.current = null;
+    }, 700);
+  }, []);
 
   return (
     <article
       className={cn(
-        "service-card group relative flex shrink-0 flex-col overflow-hidden",
-        isDark ? "service-card--dark" : "service-card--light",
+        "service-card group flex items-center gap-1 overflow-hidden pr-4",
+        active && "is-active",
+        leaving && !active && "is-leaving",
         className,
       )}
+      onPointerEnter={onPointerEnter}
+      onPointerLeave={onPointerLeave}
     >
-      <Image
-        src={card.image.src}
-        alt={card.image.alt}
-        fill
-        sizes="(max-width: 768px) 280px, 328px"
-        className="service-card-media object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+      <span
+        aria-hidden
+        className={cn(
+          "service-card-ink",
+          active && "is-active",
+          leaving && !active && "is-leaving",
+        )}
+        style={{
+          left: origin.x,
+          top: origin.y,
+          width: size,
+          height: size,
+        }}
       />
 
-      <div
-        className={cn(
-          "service-card-scrim pointer-events-none absolute inset-0",
-          isDark ? "service-card-scrim--dark" : "service-card-scrim--light",
-        )}
-      />
-
-      <div
-        className={cn(
-          "service-card-badge absolute top-5 left-5 z-10 flex h-10 w-10 items-center justify-center rounded-full font-display text-body font-light md:top-6 md:left-6",
-          isDark
-            ? "bg-white/15 text-white backdrop-blur-sm"
-            : "bg-zinc-800/90 text-white",
-        )}
-      >
+      <p className="service-card-number relative z-10 -ml-[17px] shrink-0 font-sans text-7xl font-light leading-none">
         {card.number}
-      </div>
-
-      <div className="relative z-10 mt-auto px-6 pb-7 md:px-7 md:pb-8">
-        {card.lines.map((line) => (
-          <p
-            key={line}
-            className="font-sans text-[1.35rem] font-light leading-tight tracking-tight text-white md:text-[1.5rem]"
-          >
-            {line}
-          </p>
-        ))}
+      </p>
+      <div className="relative z-10 flex min-w-0 flex-col items-start">
+        <h3 className="service-card-title font-display text-2xl font-normal">
+          {card.title}
+        </h3>
+        <p className="service-card-subtitle font-sans text-base font-light">
+          {card.subtitle}
+        </p>
       </div>
     </article>
   );

@@ -11,6 +11,21 @@ export type StatCardProps = {
   labelClassName?: string;
 };
 
+function parseStatValue(value: string) {
+  const match = value.match(/^(\D*)(\d+)$/);
+  if (!match) {
+    return { prefix: "", target: 0, pad: 0, fallback: value };
+  }
+
+  const [, prefix, digits] = match;
+  return {
+    prefix,
+    target: Number(digits),
+    pad: digits.length,
+    fallback: value,
+  };
+}
+
 export function StatCard({
   label,
   value,
@@ -19,6 +34,8 @@ export function StatCard({
   className,
   labelClassName,
 }: StatCardProps) {
+  const { prefix, target, pad, fallback } = parseStatValue(value);
+
   return (
     <div className={cn("about-stat relative h-52 w-64", className)}>
       <div
@@ -31,8 +48,13 @@ export function StatCard({
       />
 
       <div className="about-stat-notch">
-        <p className="relative z-10 font-display text-4xl font-normal leading-none text-neutral-800">
-          {value}
+        <p
+          className="about-stat-value relative z-10 font-display text-4xl font-normal leading-none text-neutral-800"
+          data-target={target}
+          data-prefix={prefix}
+          data-pad={pad}
+        >
+          {fallback}
         </p>
         <p className="relative z-10 text-center font-sans text-base font-light tracking-widest text-neutral-800/70">
           {unit}

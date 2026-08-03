@@ -5,17 +5,21 @@
 @import "../features/home/styles/hero.css";
 @import "../features/home/styles/about.css";
 @import "../features/home/styles/services.css";
+@import "../features/home/styles/skills.css";
+@import "../features/home/styles/works.css";
 
 :root {
   --background: #ffffff;
   --foreground: #171717;
   --heading: #232323;
+  --surface-dark: #2e2e2e;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-heading: var(--heading);
+  --color-surface-dark: var(--surface-dark);
   --font-sans: var(--font-plus-jakarta);
   --font-display: var(--font-raleway);
   --container-content: 1456px;

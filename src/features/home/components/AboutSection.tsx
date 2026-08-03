@@ -38,6 +38,33 @@ export function AboutSection() {
         ease: "power3.out",
         scrollTrigger: { ...trigger, start: "top 70%" },
       });
+
+      gsap.utils.toArray<HTMLElement>(".about-stat-value").forEach((el, index) => {
+        const target = Number(el.dataset.target ?? 0);
+        const prefix = el.dataset.prefix ?? "";
+        const pad = Number(el.dataset.pad ?? 0);
+        const counter = { value: 0 };
+
+        gsap.to(counter, {
+          value: target,
+          duration: 1.6,
+          delay: index * 0.16,
+          ease: "power2.out",
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: rootRef.current,
+            start: "top 70%",
+            once: true,
+          },
+          onStart: () => {
+            counter.value = 0;
+            el.textContent = `${prefix}${String(0).padStart(pad, "0")}`;
+          },
+          onUpdate: () => {
+            el.textContent = `${prefix}${String(Math.round(counter.value)).padStart(pad, "0")}`;
+          },
+        });
+      });
     },
     { scope: rootRef },
   );
