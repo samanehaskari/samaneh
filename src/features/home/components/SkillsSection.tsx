@@ -214,11 +214,11 @@ export function SkillsSection() {
     <section
       ref={sectionRef}
       id="skills"
-      className="skills-section relative bg-white px-4 py-16 md:px-6 md:py-24 lg:px-8"
+      className="skills-section relative bg-white px-4 py-16 [--skills-card-w:119px] [--skills-ease:cubic-bezier(0.22,1,0.36,1)] [--skills-gap:1.25rem] md:px-6 md:py-24 lg:px-8"
     >
       <div className="mx-auto w-full max-w-content">
-        <div className="skills-panel grid gap-8 px-6 py-10 md:gap-10 md:px-10 md:py-14 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,2.6fr)] lg:items-end lg:gap-10 lg:px-12 lg:pt-16 lg:pb-0">
-          <div className="skills-portrait-wrap relative mx-auto w-full max-w-md lg:mx-0 lg:max-w-none">
+        <div className="skills-panel grid gap-8 overflow-hidden rounded-[2rem] bg-surface-dark px-6 py-10 md:gap-10 md:rounded-[2.75rem] md:px-10 md:py-14 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,2.8fr)] lg:items-end lg:gap-10 lg:px-12 lg:pt-16 lg:pb-0 2xl:grid-cols-[minmax(0,1.4fr)_minmax(0,2.6fr)]">
+          <div className="skills-portrait-wrap relative mx-auto w-full max-w-md lg:mx-0 lg:max-h-[40rem] lg:max-w-none">
             <Image
               src="/images/glassy-dark-star.png"
               alt=""
@@ -226,7 +226,7 @@ export function SkillsSection() {
               unoptimized
               width={280}
               height={280}
-              className="skills-sparkle skills-sparkle-a pointer-events-none absolute top-[2%] left-[-4%] z-0 h-36 w-36 object-contain md:h-48 md:w-48 lg:top-[0%] lg:left-[-8%] lg:h-60 lg:w-60"
+              className="skills-sparkle skills-sparkle-a pointer-events-none absolute top-[2%] left-[-4%] z-0 h-36 w-36 object-contain opacity-95 [will-change:transform] md:h-48 md:w-48 lg:top-[0%] lg:left-[-8%] lg:h-60 lg:w-60"
             />
             <Image
               src="/images/glassy-dark-star.png"
@@ -235,9 +235,9 @@ export function SkillsSection() {
               unoptimized
               width={160}
               height={160}
-              className="skills-sparkle skills-sparkle-b pointer-events-none absolute right-[-2%] bottom-[10%] z-0 h-20 w-20 object-contain blur-[2px] md:h-28 md:w-28 lg:right-[0%] lg:bottom-[12%] lg:h-32 lg:w-32 lg:blur-[3px]"
+              className="skills-sparkle skills-sparkle-b pointer-events-none absolute right-[-2%] bottom-[10%] z-0 h-20 w-20 object-contain opacity-70 blur-[2px] [will-change:transform] md:h-28 md:w-28 lg:right-[0%] lg:bottom-[12%] lg:h-32 lg:w-32 lg:blur-[3px]"
             />
-            <div className="skills-portrait relative z-10">
+            <div className="skills-portrait relative z-10 w-full leading-none [will-change:transform]">
               <Image
                 src="/images/skils-portrait.png"
                 alt="Samaneh Askari"
@@ -245,7 +245,7 @@ export function SkillsSection() {
                 height={1017}
                 unoptimized
                 sizes="(max-width: 1024px) 420px, 560px"
-                className="h-auto w-full object-contain object-bottom"
+                className="h-auto w-full object-contain object-bottom lg:mx-auto lg:max-h-[40rem] lg:w-auto lg:max-w-full"
               />
             </div>
           </div>
@@ -261,9 +261,9 @@ export function SkillsSection() {
             </div>
 
             <div className="skills-slider min-w-0">
-              <div className="skills-viewport" aria-live="polite">
+              <div className="skills-viewport w-full overflow-hidden" aria-live="polite">
                 <div
-                  className="skills-track"
+                  className="skills-track flex w-full transition-transform duration-700 ease-[var(--skills-ease)] [will-change:transform] motion-reduce:transition-none"
                   style={{
                     transform: `translate3d(-${activeIndex * 100}%, 0, 0)`,
                   }}
@@ -271,13 +271,13 @@ export function SkillsSection() {
                   {skillCategories.map((category, index) => (
                     <div
                       key={category.id}
-                      className={`skills-slide${index === activeIndex ? " is-active" : ""}`}
+                      className={`skills-slide w-full min-w-0 shrink-0 grow-0 basis-full${index === activeIndex ? " is-active" : ""}`}
                       aria-hidden={index !== activeIndex}
                     >
-                      <h3 className="skills-category-title mb-5 font-display text-xl font-normal text-white md:mb-6 md:text-2xl">
-                        <span>{category.title}</span>
+                      <h3 className="skills-category-title mb-5 overflow-hidden font-display text-xl font-normal text-white md:mb-6 md:text-2xl">
+                        <span className="inline-block">{category.title}</span>
                       </h3>
-                      <div className="skills-grid">
+                      <div className="skills-grid grid grid-cols-[repeat(2,119px)] justify-start gap-5 sm:grid-cols-[repeat(3,119px)] xl:grid-cols-6 xl:gap-4 2xl:gap-5 px-1">
                         {category.skills.map((skill) => (
                           <SkillCard key={skill.id} skill={skill} />
                         ))}
@@ -287,11 +287,11 @@ export function SkillsSection() {
                 </div>
               </div>
 
-              <div className="skills-controls mt-8 flex items-center justify-between gap-4">
+              <div className="skills-controls mt-8 flex w-[258px] max-w-full items-center justify-between gap-4 sm:w-[397px] xl:w-full">
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
-                    className="skills-nav-btn"
+                    className="skills-nav-btn cursor-pointer inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-transparent text-white transition-[background-color,border-color,transform] duration-300 ease-[var(--skills-ease)] hover:border-white/35 hover:bg-white/10 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/45 motion-reduce:transition-none"
                     aria-label="Previous skills category"
                     onClick={goPrev}
                   >
@@ -299,7 +299,7 @@ export function SkillsSection() {
                   </button>
                   <button
                     type="button"
-                    className="skills-nav-btn"
+                    className="skills-nav-btn cursor-pointer inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-transparent text-white transition-[background-color,border-color,transform] duration-300 ease-[var(--skills-ease)] hover:border-white/35 hover:bg-white/10 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/45 motion-reduce:transition-none"
                     aria-label="Next skills category"
                     onClick={goNext}
                   >
@@ -307,8 +307,11 @@ export function SkillsSection() {
                   </button>
                 </div>
 
-                <p className="skills-counter" aria-live="polite">
-                  <span className="skills-counter-digit text-white">
+                <p
+                  className="skills-counter inline-flex min-w-18 items-center justify-center overflow-hidden rounded-full border border-white/20 px-[0.85rem] py-[0.45rem] font-sans text-sm font-light text-white/90 tabular-nums"
+                  aria-live="polite"
+                >
+                  <span className="skills-counter-digit inline-block text-white">
                     {pad(activeIndex + 1)}
                   </span>
                   <span className="mx-1.5 opacity-55">/</span>

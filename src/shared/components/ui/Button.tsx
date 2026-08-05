@@ -64,6 +64,63 @@ const iconSizeStyles: Record<ButtonSize, number> = {
   lg: 22,
 };
 
+const displayClasses = new Set([
+  "block",
+  "contents",
+  "flex",
+  "flow-root",
+  "grid",
+  "hidden",
+  "inline",
+  "inline-block",
+  "inline-flex",
+  "inline-grid",
+  "inline-table",
+  "list-item",
+  "table",
+  "table-caption",
+  "table-cell",
+  "table-column",
+  "table-column-group",
+  "table-footer-group",
+  "table-header-group",
+  "table-row",
+  "table-row-group",
+]);
+
+function getDisplayClassKey(className: string) {
+  const parts = className.split(":");
+  const utility = parts[parts.length - 1].replace(/^!/, "");
+
+  if (!displayClasses.has(utility)) return null;
+
+  return parts.slice(0, -1).join(":");
+}
+
+function mergeDisplayClasses(className: string) {
+  const classes = className.split(/\s+/).filter(Boolean);
+  const displayIndexes = new Map<string, number>();
+  const merged: string[] = [];
+
+  for (const className of classes) {
+    const displayKey = getDisplayClassKey(className);
+
+    if (displayKey !== null) {
+      const previousIndex = displayIndexes.get(displayKey);
+
+      if (previousIndex !== undefined) {
+        merged[previousIndex] = "";
+      }
+
+      displayIndexes.set(displayKey, merged.length);
+    }
+
+    merged.push(className);
+  }
+
+  return merged.filter(Boolean).join(" ");
+}
+
 function buttonClassName({
   variant,
   size,
@@ -75,15 +132,17 @@ function buttonClassName({
   fullWidth: boolean;
   className?: string;
 }) {
-  return cn(
-    "relative inline-flex isolate items-center justify-center overflow-hidden rounded-full border font-sans font-light tracking-wide",
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
-    "disabled:pointer-events-none disabled:opacity-50",
-    variant === "outline" && "font-normal",
-    variantStyles[variant],
-    sizeStyles[size],
-    fullWidth && "w-full min-w-0",
-    className,
+  return mergeDisplayClasses(
+    cn(
+      "relative inline-flex isolate items-center justify-center overflow-hidden rounded-full border font-sans font-light tracking-wide",
+      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
+      "disabled:pointer-events-none disabled:opacity-50",
+      variant === "outline" && "font-normal",
+      variantStyles[variant],
+      sizeStyles[size],
+      fullWidth && "w-full min-w-0",
+      className,
+    ),
   );
 }
 

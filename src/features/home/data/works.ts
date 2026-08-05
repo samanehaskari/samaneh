@@ -39,7 +39,7 @@ export const workProjects: WorkProject[] = [
     tags: ["UI UX", "Web Development"],
     categories: ["ui-ux", "web-development"],
     image: {
-      src: "/images/works/alireza.jpg",
+      src: "/images/recent-works/recent-work-one.png",
       alt: "Alireza Ghorbani website mockup on laptop",
     },
     href: "/projects/alireza-ghorbani",
@@ -52,7 +52,7 @@ export const workProjects: WorkProject[] = [
     tags: ["UI UX", "Product Design"],
     categories: ["ui-ux"],
     image: {
-      src: "/images/works/tejyar.jpg",
+      src: "/images/recent-works/recent-work-one.png",
       alt: "Tejyar product design mockup on laptop",
     },
     href: "/projects/tejyar",
@@ -65,7 +65,7 @@ export const workProjects: WorkProject[] = [
     tags: ["Web Development", "UI UX"],
     categories: ["web-development", "ui-ux"],
     image: {
-      src: "/images/works/nova.jpg",
+      src: "/images/recent-works/recent-work-one.png",
       alt: "Nova Studio landing page mockup",
     },
     href: "/projects/nova-studio",
@@ -78,7 +78,7 @@ export const workProjects: WorkProject[] = [
     tags: ["Graphic Design", "UI UX"],
     categories: ["graphic-design", "ui-ux"],
     image: {
-      src: "/images/works/pulse.jpg",
+      src: "/images/recent-works/recent-work-one.png",
       alt: "Pulse brand identity visual mockup",
     },
     href: "/projects/pulse-identity",

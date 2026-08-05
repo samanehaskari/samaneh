@@ -5,8 +5,6 @@
 @import "../features/home/styles/hero.css";
 @import "../features/home/styles/about.css";
 @import "../features/home/styles/services.css";
-@import "../features/home/styles/skills.css";
-@import "../features/home/styles/works.css";
 
 :root {
   --background: #ffffff;

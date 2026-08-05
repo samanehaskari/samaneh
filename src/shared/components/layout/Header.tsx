@@ -158,7 +158,7 @@ export function Header() {
         dir="ltr"
         className="sticky top-0 z-50 bg-white/90 backdrop-blur-md"
       >
-        <div className="relative mx-auto flex h-16 w-full max-w-content items-center justify-between gap-4 px-5 md:h-18 md:px-8 xl:px-0">
+        <div className="relative mx-auto flex h-16 w-full max-w-content items-center justify-between gap-4 px-5 md:h-18 md:px-8 container">
           <Link
             href="/"
             className="inline-flex items-center gap-2.5 transition-opacity hover:opacity-80"
@@ -208,7 +208,7 @@ export function Header() {
               href={contactCta.href}
               size="sm"
               icon={contactCta.icon}
-              className="hidden min-w-0 px-5 sm:inline-flex"
+              className="hidden min-w-0 px-5 lg:inline-flex"
             >
               {contactCta.label}
             </Button>

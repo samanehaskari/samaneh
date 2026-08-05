@@ -48,6 +48,7 @@ export function WorksSection() {
         duration: 0.65,
         stagger: 0.08,
         ease: "power3.out",
+        clearProps: "transform",
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top 72%",
@@ -97,7 +98,7 @@ export function WorksSection() {
     <section
       ref={sectionRef}
       id="works"
-      className="works-section relative bg-white px-4 py-16 md:px-6 md:py-24 lg:px-8"
+      className="works-section relative bg-white px-4 py-16 [--works-ease:cubic-bezier(0.22,1,0.36,1)] md:px-6 md:py-24 lg:px-8"
     >
       <div className="mx-auto w-full max-w-content">
         <h2 className="works-heading text-center font-display text-4xl font-light tracking-tight text-heading md:text-5xl">
@@ -109,24 +110,30 @@ export function WorksSection() {
           role="tablist"
           aria-label="Project filters"
         >
-          {workFilters.map((filter) => (
+          {workFilters.map((filter) => {
+            const isActive = activeFilter === filter.id;
+
+            return (
             <button
               key={filter.id}
               type="button"
               role="tab"
-              aria-selected={activeFilter === filter.id}
+              aria-selected={isActive}
               className={cn(
-                "works-filter",
-                activeFilter === filter.id && "is-active",
+                "works-filter inline-flex h-14 shrink-0 cursor-pointer items-center justify-center rounded-full border px-7 py-0 font-sans text-base leading-none font-light transition-[background-color,border-color,color,transform] duration-300 ease-[var(--works-ease)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heading/35 motion-reduce:transition-none",
+                isActive
+                  ? "is-active border-[#2E2E2E] bg-[#2E2E2E] text-white"
+                  : "border-black/10 bg-transparent text-zinc-700 hover:border-black/20",
               )}
               onClick={() => setActiveFilter(filter.id)}
             >
               {filter.label}
             </button>
-          ))}
+            );
+          })}
         </div>
 
-        <div ref={listRef} className="mt-12 flex flex-col gap-6 md:mt-16 md:gap-8">
+        <div ref={listRef} className="mt-12 flex flex-col items-center gap-6 md:mt-16 md:gap-8">
           {filteredProjects.map((project, index) => (
             <WorkCard
               key={project.id}
