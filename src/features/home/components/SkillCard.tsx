@@ -1,4 +1,4 @@
-import { Icon } from "@iconify/react";
+import { Icon } from "@/shared/components/ui/Icon";
 
 import { cn } from "@/shared/lib/cn";
 

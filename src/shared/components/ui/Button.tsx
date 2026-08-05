@@ -1,6 +1,6 @@
 "use client";
 
-import { Icon } from "@iconify/react";
+import { Icon } from "@/shared/components/ui/Icon";
 import Link from "next/link";
 import {
   useCallback,

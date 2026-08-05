@@ -1,9 +1,16 @@
 "use client";
 
-import { Icon } from "@iconify/react";
+import { Icon } from "@/shared/components/ui/Icon";
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 
+import { cn } from "@/shared/lib/cn";
 import { gsap, useGSAP } from "@/shared/lib/gsap";
 import { prefersReducedMotion } from "@/shared/lib/motion";
 
@@ -11,6 +18,7 @@ import { skillCategories, skillsCopy } from "../data/skills";
 import { SkillCard } from "./SkillCard";
 
 const totalSlides = skillCategories.length;
+const DRAG_THRESHOLD_RATIO = 0.15;
 
 function pad(value: number) {
   return String(value).padStart(2, "0");
@@ -18,9 +26,19 @@ function pad(value: number) {
 
 export function SkillsSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const dragStartX = useRef(0);
+  const isDraggingRef = useRef(false);
+  const activeIndexRef = useRef(0);
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
+  const [dragOffset, setDragOffset] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
   const skipFirstReveal = useRef(true);
+
+  useEffect(() => {
+    activeIndexRef.current = activeIndex;
+  }, [activeIndex]);
 
   const goTo = useCallback((index: number, dir: 1 | -1) => {
     setDirection(dir);
@@ -34,6 +52,93 @@ export function SkillsSection() {
   const goNext = useCallback(
     () => goTo(activeIndex + 1, 1),
     [activeIndex, goTo],
+  );
+
+  const applyEdgeResistance = useCallback((delta: number) => {
+    const index = activeIndexRef.current;
+
+    if (index === 0 && delta > 0) return delta * 0.35;
+    if (index === totalSlides - 1 && delta < 0) return delta * 0.35;
+
+    return delta;
+  }, []);
+
+  const finishDrag = useCallback(
+    (delta: number) => {
+      const width = viewportRef.current?.offsetWidth ?? 1;
+      const threshold = width * DRAG_THRESHOLD_RATIO;
+      const index = activeIndexRef.current;
+      let newIndex = index;
+
+      if (delta > threshold) newIndex = index - 1;
+      else if (delta < -threshold) newIndex = index + 1;
+
+      newIndex = ((newIndex % totalSlides) + totalSlides) % totalSlides;
+
+      isDraggingRef.current = false;
+      setIsDragging(false);
+
+      if (newIndex !== index) {
+        requestAnimationFrame(() => {
+          goTo(newIndex, newIndex > index ? 1 : -1);
+          setDragOffset(0);
+        });
+        return;
+      }
+
+      setDragOffset(0);
+    },
+    [goTo],
+  );
+
+  const onPointerDown = useCallback(
+    (event: ReactPointerEvent<HTMLDivElement>) => {
+      if (event.button !== 0) return;
+
+      dragStartX.current = event.clientX;
+      isDraggingRef.current = true;
+      setIsDragging(true);
+      event.currentTarget.setPointerCapture(event.pointerId);
+    },
+    [],
+  );
+
+  const onPointerMove = useCallback(
+    (event: ReactPointerEvent<HTMLDivElement>) => {
+      if (!isDraggingRef.current) return;
+
+      const delta = event.clientX - dragStartX.current;
+      setDragOffset(applyEdgeResistance(delta));
+    },
+    [applyEdgeResistance],
+  );
+
+  const onPointerUp = useCallback(
+    (event: ReactPointerEvent<HTMLDivElement>) => {
+      if (!isDraggingRef.current) return;
+
+      if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+        event.currentTarget.releasePointerCapture(event.pointerId);
+      }
+
+      finishDrag(event.clientX - dragStartX.current);
+    },
+    [finishDrag],
+  );
+
+  const onPointerCancel = useCallback(
+    (event: ReactPointerEvent<HTMLDivElement>) => {
+      if (!isDraggingRef.current) return;
+
+      if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+        event.currentTarget.releasePointerCapture(event.pointerId);
+      }
+
+      isDraggingRef.current = false;
+      setIsDragging(false);
+      setDragOffset(0);
+    },
+    [],
   );
 
   useGSAP(
@@ -261,11 +366,26 @@ export function SkillsSection() {
             </div>
 
             <div className="skills-slider min-w-0">
-              <div className="skills-viewport w-full overflow-hidden" aria-live="polite">
+              <div
+                ref={viewportRef}
+                className={cn(
+                  "skills-viewport w-full overflow-hidden touch-pan-y select-none",
+                  isDragging ? "cursor-grabbing" : "cursor-grab",
+                )}
+                aria-live="polite"
+                onPointerDown={onPointerDown}
+                onPointerMove={onPointerMove}
+                onPointerUp={onPointerUp}
+                onPointerCancel={onPointerCancel}
+              >
                 <div
-                  className="skills-track flex w-full transition-transform duration-700 ease-[var(--skills-ease)] [will-change:transform] motion-reduce:transition-none"
+                  className={cn(
+                    "skills-track flex w-full [will-change:transform]",
+                    !isDragging &&
+                      "transition-transform duration-700 ease-[var(--skills-ease)] motion-reduce:transition-none",
+                  )}
                   style={{
-                    transform: `translate3d(-${activeIndex * 100}%, 0, 0)`,
+                    transform: `translate3d(calc(-${activeIndex * 100}% + ${dragOffset}px), 0, 0)`,
                   }}
                 >
                   {skillCategories.map((category, index) => (

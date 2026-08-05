@@ -21,13 +21,17 @@ export type WorkProject = {
 export const worksCopy = {
   title: "My recent Works",
   cta: "View Project",
+  viewAll: {
+    label: "View All Projects",
+    href: "/projects",
+  },
 } as const;
 
-export const workFilters: { id: WorkFilterId; label: string }[] = [
-  { id: "all", label: "All Projects" },
-  { id: "web-development", label: "Web Development" },
-  { id: "graphic-design", label: "Graphic Design" },
-  { id: "ui-ux", label: "UI / UX" },
+export const workFilters: { id: WorkFilterId; label: string; icon: string }[] = [
+  { id: "all", label: "All Projects", icon: "solar:widget-5-linear" },
+  { id: "web-development", label: "Web Development", icon: "solar:code-linear" },
+  { id: "graphic-design", label: "Graphic Design", icon: "solar:palette-linear" },
+  { id: "ui-ux", label: "UI / UX", icon: "solar:figma-linear" },
 ];
 
 export const workProjects: WorkProject[] = [

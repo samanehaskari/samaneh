@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { Icon } from "@/shared/components/ui/Icon";
+import { Button } from "@/shared/components";
 import { cn } from "@/shared/lib/cn";
 import { gsap, useGSAP } from "@/shared/lib/gsap";
 import { prefersReducedMotion } from "@/shared/lib/motion";
@@ -66,6 +68,17 @@ export function WorksSection() {
           start: "top 68%",
         },
       });
+
+      gsap.from(".works-view-all", {
+        y: 20,
+        opacity: 0,
+        duration: 0.65,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 65%",
+        },
+      });
     },
     { scope: sectionRef },
   );
@@ -120,20 +133,21 @@ export function WorksSection() {
               role="tab"
               aria-selected={isActive}
               className={cn(
-                "works-filter inline-flex h-14 shrink-0 cursor-pointer items-center justify-center rounded-full border px-7 py-0 font-sans text-base leading-none font-light transition-[background-color,border-color,color,transform] duration-300 ease-[var(--works-ease)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heading/35 motion-reduce:transition-none",
+                "works-filter inline-flex h-9 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border px-4 font-sans text-sm leading-none font-light transition-[background-color,border-color,color,transform] duration-300 ease-[var(--works-ease)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heading/35 motion-reduce:transition-none",
                 isActive
                   ? "is-active border-[#2E2E2E] bg-[#2E2E2E] text-white"
-                  : "border-black/10 bg-transparent text-zinc-700 hover:border-black/20",
+                  : "border-zinc-300 bg-transparent text-zinc-700 hover:border-zinc-400",
               )}
               onClick={() => setActiveFilter(filter.id)}
             >
+              <Icon icon={filter.icon} width={16} height={16} aria-hidden />
               {filter.label}
             </button>
             );
           })}
         </div>
 
-        <div ref={listRef} className="mt-12 flex flex-col items-center gap-6 md:mt-16 md:gap-8">
+        <div ref={listRef} className="mt-4 flex flex-col items-center gap-6 md:mt-16 md:gap-8">
           {filteredProjects.map((project, index) => (
             <WorkCard
               key={project.id}
@@ -141,6 +155,17 @@ export function WorksSection() {
               reverse={index % 2 === 1}
             />
           ))}
+        </div>
+
+        <div className="works-view-all mt-12 flex justify-center md:mt-16">
+          <Button
+            href={worksCopy.viewAll.href}
+            variant="outline"
+            icon="lucide:arrow-up-right"
+            iconPosition="end"
+          >
+            {worksCopy.viewAll.label}
+          </Button>
         </div>
       </div>
     </section>

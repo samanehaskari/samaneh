@@ -1,6 +1,6 @@
 "use client";
 
-import { Icon } from "@iconify/react";
+import { Icon } from "@/shared/components/ui/Icon";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
